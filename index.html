@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Komal Vishwakarma — Senior Backend Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css"/>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --bg:#060612;
+    --surface:#0e0e1f;
+    --surface2:#161628;
+    --accent:#ff6b6b;
+    --accent2:#ffd93d;
+    --accent3:#6bcbff;
+    --teal:#00f5c4;
+    --text:#f5f4ff;
+    --muted:#8888aa;
+    --border:rgba(255,255,255,0.09);
+    --grad1:#ff6b6b;
+    --grad2:#c44dff;
+    --grad3:#4d9fff;
+  }
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden;line-height:1.6;}
+  .port{max-width:900px;margin:0 auto;padding:0 24px 80px;}
+
+  /* subtle animated bg orbs */
+  .orb{position:fixed;border-radius:50%;filter:blur(120px);opacity:0.13;pointer-events:none;z-index:0;}
+  .orb1{width:500px;height:500px;background:#c44dff;top:-100px;left:-150px;animation:drift1 18s ease-in-out infinite;}
+  .orb2{width:400px;height:400px;background:#4d9fff;bottom:-80px;right:-100px;animation:drift2 22s ease-in-out infinite;}
+  .orb3{width:300px;height:300px;background:#ff6b6b;top:40%;left:60%;animation:drift3 15s ease-in-out infinite;}
+  @keyframes drift1{0%,100%{transform:translate(0,0);}50%{transform:translate(60px,40px);}}
+  @keyframes drift2{0%,100%{transform:translate(0,0);}50%{transform:translate(-50px,-30px);}}
+  @keyframes drift3{0%,100%{transform:translate(0,0);}50%{transform:translate(30px,-50px);}}
+  .port{position:relative;z-index:1;}
+
+  /* NAV */
+  nav{display:flex;justify-content:space-between;align-items:center;padding:28px 0 36px;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(6,6,18,0.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);z-index:100;}
+  .logo{font-family:'Syne',sans-serif;font-weight:800;font-size:20px;letter-spacing:-0.5px;text-decoration:none;background:linear-gradient(90deg,var(--grad1),var(--grad2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+  .nav-links{display:flex;gap:28px;}
+  .nav-links a{font-size:14px;color:var(--muted);text-decoration:none;transition:color 0.2s;}
+  .nav-links a:hover{color:var(--text);}
+
+  /* HERO */
+  .hero{padding:72px 0 60px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;}
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,107,107,0.1);border:1px solid rgba(255,107,107,0.35);border-radius:100px;padding:6px 14px;font-size:12px;color:var(--accent);margin-bottom:24px;}
+  .hero-badge::before{content:'';width:7px;height:7px;background:var(--teal);border-radius:50%;animation:blink 1.5s infinite;}
+  @keyframes blink{0%,100%{opacity:1;}50%{opacity:0.2;}}
+  h1{font-family:'Syne',sans-serif;font-size:52px;font-weight:800;line-height:1.08;letter-spacing:-2px;margin-bottom:16px;}
+  h1 .line2{background:linear-gradient(90deg,var(--grad1),var(--grad2),var(--grad3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+  .hero-sub{font-size:16px;color:var(--muted);line-height:1.7;max-width:480px;margin-bottom:32px;}
+  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;}
+  .btn-primary{background:linear-gradient(135deg,var(--grad1),var(--grad2));color:#fff;border:none;padding:12px 26px;border-radius:10px;font-size:14px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:opacity 0.2s,transform 0.15s;text-decoration:none;display:inline-block;}
+  .btn-primary:hover{opacity:0.88;transform:translateY(-1px);}
+  .btn-ghost{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,0.15);padding:12px 26px;border-radius:10px;font-size:14px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:border-color 0.2s,transform 0.15s;text-decoration:none;display:inline-block;}
+  .btn-ghost:hover{border-color:rgba(255,255,255,0.35);transform:translateY(-1px);}
+  .avatar{width:148px;height:148px;border-radius:28px;background:linear-gradient(135deg,rgba(255,107,107,0.2),rgba(196,77,255,0.25),rgba(77,159,255,0.2));border:1px solid rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:44px;font-weight:800;background-clip:padding-box;flex-shrink:0;position:relative;}
+  .avatar-text{background:linear-gradient(135deg,var(--grad1),var(--grad2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+
+  /* STATS */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border-radius:18px;overflow:hidden;margin-bottom:64px;}
+  .stat{background:var(--surface);padding:24px 20px;text-align:center;transition:background 0.2s;}
+  .stat:hover{background:var(--surface2);}
+  .stat-num{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;line-height:1;}
+  .stat:nth-child(1) .stat-num{background:linear-gradient(135deg,var(--grad1),var(--grad2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+  .stat:nth-child(2) .stat-num{background:linear-gradient(135deg,var(--grad2),var(--grad3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+  .stat:nth-child(3) .stat-num{background:linear-gradient(135deg,var(--grad3),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+  .stat:nth-child(4) .stat-num{background:linear-gradient(135deg,var(--accent2),var(--grad1));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+  .stat-label{font-size:12px;color:var(--muted);margin-top:6px;}
+
+  /* SECTION */
+  .section{margin-bottom:56px;}
+  .section-head{display:flex;align-items:center;gap:12px;margin-bottom:32px;}
+  .section-label{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;}
+  .section-line{flex:1;height:1px;background:linear-gradient(90deg,rgba(255,107,107,0.3),rgba(196,77,255,0.2),transparent);}
+  .section-tag{font-size:11px;background:linear-gradient(135deg,rgba(255,107,107,0.15),rgba(196,77,255,0.15));border:1px solid rgba(196,77,255,0.3);color:#d499ff;padding:3px 12px;border-radius:100px;font-weight:500;}
+
+  /* SKILLS */
+  .skills-cat{margin-bottom:10px;font-size:11px;color:var(--muted);font-weight:500;letter-spacing:1px;text-transform:uppercase;}
+  .skills-grid{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;}
+  .skill-pill{font-size:13px;padding:7px 15px;border-radius:100px;border:1px solid var(--border);color:var(--muted);background:var(--surface);transition:all 0.2s;cursor:default;}
+  .skill-pill:hover{color:var(--text);border-color:rgba(255,255,255,0.2);background:var(--surface2);}
+  .skill-pill.hot{border-color:rgba(0,245,196,0.35);color:var(--teal);background:rgba(0,245,196,0.06);}
+  .skill-pill.hot:hover{background:rgba(0,245,196,0.1);}
+  .skill-pill.aws{border-color:rgba(255,217,61,0.35);color:var(--accent2);background:rgba(255,217,61,0.06);}
+  .skill-pill.aws:hover{background:rgba(255,217,61,0.1);}
+  .skill-pill.sec{border-color:rgba(107,203,255,0.35);color:var(--accent3);background:rgba(107,203,255,0.06);}
+
+  /* EXPERIENCE */
+  .exp-item{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:26px 28px;margin-bottom:10px;transition:border-color 0.25s,background 0.25s;}
+  .exp-item:hover{border-color:rgba(196,77,255,0.35);background:var(--surface2);}
+  .exp-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;}
+  .exp-role{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;}
+  .exp-period{font-size:12px;color:var(--muted);white-space:nowrap;margin-top:3px;background:var(--surface2);padding:3px 10px;border-radius:100px;border:1px solid var(--border);}
+  .exp-company{font-size:13px;margin-top:5px;font-weight:500;background:linear-gradient(90deg,var(--grad1),var(--grad2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+  .exp-bullets{margin-top:16px;display:flex;flex-direction:column;gap:8px;}
+  .exp-bullet{font-size:13.5px;color:#aaa8cc;line-height:1.6;padding-left:18px;position:relative;}
+  .exp-bullet::before{content:'▸';position:absolute;left:0;background:linear-gradient(180deg,var(--grad1),var(--grad2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-size:11px;top:4px;}
+  .exp-bullet strong{color:var(--teal);}
+  .exp-tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;}
+  .exp-tag{font-size:11px;padding:3px 11px;border-radius:100px;background:rgba(255,255,255,0.04);color:var(--muted);border:1px solid var(--border);}
+
+  /* EDUCATION */
+  .edu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
+  .edu-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px 24px;position:relative;overflow:hidden;transition:border-color 0.2s;}
+  .edu-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--grad1),var(--grad2),var(--grad3));}
+  .edu-card:hover{border-color:rgba(196,77,255,0.3);}
+  .edu-degree{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:6px;}
+  .edu-school{font-size:13px;color:#d499ff;}
+  .edu-year{font-size:12px;color:var(--muted);margin-top:8px;display:inline-block;background:rgba(255,255,255,0.05);padding:2px 10px;border-radius:100px;border:1px solid var(--border);}
+
+  /* CONTACT */
+  .contact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
+  .contact-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px 22px;display:flex;align-items:center;gap:14px;transition:all 0.2s;text-decoration:none;color:var(--text);}
+  .contact-card:hover{border-color:rgba(196,77,255,0.4);background:var(--surface2);transform:translateY(-2px);}
+  .contact-icon{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;}
+  .ci-mail{background:rgba(255,107,107,0.15);border:1px solid rgba(255,107,107,0.25);}
+  .ci-li{background:rgba(107,203,255,0.12);border:1px solid rgba(107,203,255,0.25);}
+  .ci-phone{background:rgba(0,245,196,0.1);border:1px solid rgba(0,245,196,0.25);}
+  .ci-loc{background:rgba(255,217,61,0.1);border:1px solid rgba(255,217,61,0.25);}
+  .contact-label{font-size:11px;color:var(--muted);margin-bottom:3px;}
+  .contact-val{font-size:13px;font-weight:500;}
+
+  /* FOOTER */
+  footer{text-align:center;padding-top:40px;border-top:1px solid var(--border);font-size:13px;color:var(--muted);}
+  .footer-grad{background:linear-gradient(90deg,var(--grad1),var(--grad2),var(--grad3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:600;}
+
+  /* RESPONSIVE */
+  @media(max-width:640px){
+    h1{font-size:36px;letter-spacing:-1px;}
+    .hero{grid-template-columns:1fr;}
+    .avatar{display:none;}
+    .stats{grid-template-columns:repeat(2,1fr);}
+    .contact-grid{grid-template-columns:1fr;}
+    .edu-grid{grid-template-columns:1fr;}
+    .exp-header{flex-direction:column;}
+    nav{padding:18px 0 24px;}
+    .nav-links{gap:16px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- Background orbs -->
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<div class="port">
+
+  <!-- NAV -->
+  <nav>
+    <a class="logo" href="#">K.V</a>
+    <div class="nav-links">
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div>
+      <div class="hero-badge">Available for new opportunities</div>
+      <h1>Komal<br><span class="line2">Vishwakarma</span></h1>
+      <p class="hero-sub">Senior Backend Engineer with 8+ years building scalable APIs, real-time systems &amp; payment infrastructure at Paytm, GammaStack &amp; beyond.</p>
+      <div class="hero-ctas">
+        <a class="btn-primary" href="#contact">Get in Touch</a>
+        <a class="btn-ghost" href="#experience">View Experience</a>
+      </div>
+    </div>
+    <div class="avatar"><span class="avatar-text">KV</span></div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat"><div class="stat-num">8+</div><div class="stat-label">Years Experience</div></div>
+    <div class="stat"><div class="stat-num">100K+</div><div class="stat-label">Concurrent Users</div></div>
+    <div class="stat"><div class="stat-num">20+</div><div class="stat-label">Events Deployed</div></div>
+    <div class="stat"><div class="stat-num">99.9%</div><div class="stat-label">Uptime Maintained</div></div>
+  </div>
+
+  <!-- SKILLS -->
+  <div class="section" id="skills">
+    <div class="section-head">
+      <span class="section-label">Skills</span>
+      <div class="section-line"></div>
+      <span class="section-tag">Tech Stack</span>
+    </div>
+    <div class="skills-cat">Core Languages &amp; Frameworks</div>
+    <div class="skills-grid">
+      <span class="skill-pill hot">Node.js</span>
+      <span class="skill-pill hot">TypeScript</span>
+      <span class="skill-pill">JavaScript</span>
+      <span class="skill-pill">PHP</span>
+      <span class="skill-pill hot">Express.js</span>
+      <span class="skill-pill hot">NestJS</span>
+      <span class="skill-pill">Laravel</span>
+      <span class="skill-pill">CodeIgniter</span>
+      <span class="skill-pill">Symfony</span>
+      <span class="skill-pill">CakePHP</span>
+    </div>
+    <div class="skills-cat">Databases, ORM &amp; Real-time</div>
+    <div class="skills-grid">
+      <span class="skill-pill hot">PostgreSQL</span>
+      <span class="skill-pill">MySQL</span>
+      <span class="skill-pill hot">Redis</span>
+      <span class="skill-pill">MongoDB</span>
+      <span class="skill-pill hot">Apache Kafka</span>
+      <span class="skill-pill">Socket.io</span>
+      <span class="skill-pill">GraphQL</span>
+      <span class="skill-pill">gRPC</span>
+      <span class="skill-pill">Prisma</span>
+      <span class="skill-pill">Knex.js</span>
+      <span class="skill-pill">Eloquent ORM</span>
+    </div>
+    <div class="skills-cat">Auth &amp; Security</div>
+    <div class="skills-grid">
+      <span class="skill-pill sec">JWT</span>
+      <span class="skill-pill sec">OAuth 2.0</span>
+      <span class="skill-pill sec">API Key Auth</span>
+      <span class="skill-pill sec">RBAC</span>
+      <span class="skill-pill sec">HTTPS/TLS</span>
+    </div>
+    <div class="skills-cat">Cloud &amp; DevOps</div>
+    <div class="skills-grid">
+      <span class="skill-pill aws">AWS EC2</span>
+      <span class="skill-pill aws">AWS ECS</span>
+      <span class="skill-pill aws">AWS Lambda</span>
+      <span class="skill-pill aws">AWS RDS</span>
+      <span class="skill-pill aws">AWS S3</span>
+      <span class="skill-pill aws">CloudWatch</span>
+      <span class="skill-pill aws">CodePipeline</span>
+      <span class="skill-pill">Docker</span>
+      <span class="skill-pill">Kubernetes</span>
+      <span class="skill-pill">GitLab CI/CD</span>
+      <span class="skill-pill">Jenkins</span>
+    </div>
+    <div class="skills-cat">Testing &amp; Monitoring</div>
+    <div class="skills-grid">
+      <span class="skill-pill">Jest</span>
+      <span class="skill-pill">Supertest</span>
+      <span class="skill-pill">Mocha</span>
+      <span class="skill-pill">PHPUnit</span>
+      <span class="skill-pill">Grafana</span>
+      <span class="skill-pill">Kibana</span>
+      <span class="skill-pill">ELK Stack</span>
+    </div>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <div class="section" id="experience">
+    <div class="section-head">
+      <span class="section-label">Experience</span>
+      <div class="section-line"></div>
+      <span class="section-tag">8+ Years</span>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <div>
+          <div class="exp-role">Sr. Solution Engineer</div>
+          <div class="exp-company">GammaStack &nbsp;·&nbsp; Indore, India</div>
+        </div>
+        <div class="exp-period">Jun 2024 – Present</div>
+      </div>
+      <div class="exp-bullets">
+        <div class="exp-bullet">Led a <strong>5-engineer backend team</strong>, owning architecture, sprint planning, code reviews &amp; production releases for a gaming platform serving <strong>100K+ concurrent users</strong></div>
+        <div class="exp-bullet">Architected configurable Bonus Management System — cut promotion setup time by <strong>~70%</strong> and boosted player retention by <strong>~20%</strong></div>
+        <div class="exp-bullet">Built Gamification microservices in Node.js/TypeScript achieving <strong>sub-200ms API response</strong> at peak load</div>
+        <div class="exp-bullet">Optimized SQL reporting pipelines with Redis caching &amp; compound indexing — reduced report generation by <strong>~65%</strong></div>
+        <div class="exp-bullet">Implemented AWS CodePipeline CI/CD — reduced deployment time by <strong>~60%</strong></div>
+        <div class="exp-bullet">Maintained <strong>99.9% uptime</strong> and zero P0 incidents over 12 months</div>
+      </div>
+      <div class="exp-tag-row">
+        <span class="exp-tag">Node.js</span><span class="exp-tag">TypeScript</span><span class="exp-tag">Redis</span><span class="exp-tag">AWS ECS</span><span class="exp-tag">Microservices</span><span class="exp-tag">Kafka</span>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <div>
+          <div class="exp-role">Sr. Software Engineer</div>
+          <div class="exp-company">Paytm — Paytm Insider &nbsp;·&nbsp; Noida, India</div>
+        </div>
+        <div class="exp-period">Sep 2023 – May 2024</div>
+      </div>
+      <div class="exp-bullets">
+        <div class="exp-bullet">Designed backend services handling <strong>50K+ concurrent users</strong> during major event launches with 99.9% uptime</div>
+        <div class="exp-bullet">Delivered <strong>cashless NFC offline payment backend</strong> deployed at 20+ large-scale events — enabling 100% digital payment adoption</div>
+        <div class="exp-bullet">Reduced incident resolution time by <strong>~45%</strong> through structured post-mortems &amp; CloudWatch alerting</div>
+        <div class="exp-bullet">Mentored 3 junior engineers — improved team test coverage by <strong>~35%</strong> and reduced PR review cycles from 3 to 1</div>
+      </div>
+      <div class="exp-tag-row">
+        <span class="exp-tag">PHP Laravel</span><span class="exp-tag">AWS S3</span><span class="exp-tag">CloudWatch</span><span class="exp-tag">NFC Payments</span>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <div>
+          <div class="exp-role">Sr. Software Engineer</div>
+          <div class="exp-company">Paytm — Payment Gateway Team &nbsp;·&nbsp; Noida, India</div>
+        </div>
+        <div class="exp-period">May 2023 – Aug 2023</div>
+      </div>
+      <div class="exp-bullets">
+        <div class="exp-bullet">Developed secure payment gateway plugins for <strong>8+ partner platforms</strong> — reduced average integration time from 2 weeks to <strong>under 5 days</strong></div>
+        <div class="exp-bullet">Maintained <strong>90%+ code coverage</strong> across all plugin modules with zero post-release regressions</div>
+        <div class="exp-bullet">Introduced spec templates reducing requirement back-and-forth by <strong>~50%</strong></div>
+      </div>
+      <div class="exp-tag-row">
+        <span class="exp-tag">PHP</span><span class="exp-tag">Payment Gateway</span><span class="exp-tag">Unit Testing</span>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <div>
+          <div class="exp-role">Sr. PHP Developer</div>
+          <div class="exp-company">Sofmen Technologies Pvt. Ltd &nbsp;·&nbsp; Indore, India</div>
+        </div>
+        <div class="exp-period">Jun 2017 – May 2023</div>
+      </div>
+      <div class="exp-bullets">
+        <div class="exp-bullet">Led delivery of <strong>15+ web application projects</strong> over 6 years — from architecture through production deployment</div>
+        <div class="exp-bullet">Re-architected monolithic CodeIgniter to modular Laravel — API response time <strong>↓40%</strong>, deployment time under 20 minutes</div>
+        <div class="exp-bullet">Migrated client apps to AWS EC2/RDS/S3 — reduced hosting costs by <strong>~30%</strong></div>
+        <div class="exp-bullet">Built RESTful APIs serving <strong>10K–50K daily active users</strong> with zero critical production failures over 3 years</div>
+        <div class="exp-bullet">Promoted to Senior Developer within 2 years; managed 10+ client relationships &amp; onboarded 4 team members</div>
+      </div>
+      <div class="exp-tag-row">
+        <span class="exp-tag">Laravel</span><span class="exp-tag">CodeIgniter</span><span class="exp-tag">AWS EC2</span><span class="exp-tag">Lambda</span><span class="exp-tag">MySQL</span>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <div>
+          <div class="exp-role">Junior PHP Developer</div>
+          <div class="exp-company">Technollence Webnet Services &nbsp;·&nbsp; Indore, India</div>
+        </div>
+        <div class="exp-period">Jun 2016 – Jun 2017</div>
+      </div>
+      <div class="exp-bullets">
+        <div class="exp-bullet">Built web features and RESTful APIs across 5+ client projects using PHP, Laravel, JavaScript, HTML5, CSS3 &amp; MySQL</div>
+      </div>
+      <div class="exp-tag-row">
+        <span class="exp-tag">PHP</span><span class="exp-tag">Laravel</span><span class="exp-tag">JavaScript</span><span class="exp-tag">MySQL</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDUCATION -->
+  <div class="section" id="education">
+    <div class="section-head">
+      <span class="section-label">Education</span>
+      <div class="section-line"></div>
+      <span class="section-tag">Academic</span>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-degree">Master of Computer Applications (MCA)</div>
+        <div class="edu-school">Gujarati College</div>
+        <div class="edu-year">2016</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-degree">Bachelor of Computer Science (BSc)</div>
+        <div class="edu-school">Gujarati College</div>
+        <div class="edu-year">2013</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="section" id="contact">
+    <div class="section-head">
+      <span class="section-label">Contact</span>
+      <div class="section-line"></div>
+      <span class="section-tag">Let's Connect</span>
+    </div>
+    <div class="contact-grid">
+      <a class="contact-card" href="mailto:komalvishwakarma27@gmail.com">
+        <div class="contact-icon ci-mail"><i class="ti ti-mail" style="color:#ff6b6b;"></i></div>
+        <div><div class="contact-label">Email</div><div class="contact-val">komalvishwakarma27@gmail.com</div></div>
+      </a>
+      <a class="contact-card" href="https://linkedin.com/in/komal-vishwakarma-4b2399113" target="_blank" rel="noopener">
+        <div class="contact-icon ci-li"><i class="ti ti-brand-linkedin" style="color:#6bcbff;"></i></div>
+        <div><div class="contact-label">LinkedIn</div><div class="contact-val">komal-vishwakarma-4b2399113</div></div>
+      </a>
+      <a class="contact-card" href="tel:+917898554499">
+        <div class="contact-icon ci-phone"><i class="ti ti-phone" style="color:#00f5c4;"></i></div>
+        <div><div class="contact-label">Phone</div><div class="contact-val">+91 7898554499</div></div>
+      </a>
+      <div class="contact-card">
+        <div class="contact-icon ci-loc"><i class="ti ti-map-pin" style="color:#ffd93d;"></i></div>
+        <div><div class="contact-label">Location</div><div class="contact-val">Indore, MP, India</div></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Designed &amp; built with care — <span class="footer-grad">Komal Vishwakarma</span> &copy; 2026
+  </footer>
+
+</div>
+</body>
+</html>
